@@ -1,10 +1,32 @@
 "use client";
 import { motion } from "motion/react";
+import {
+  SiReact, SiNextdotjs, SiTypescript, SiJavascript,
+  SiNodedotjs, SiExpress, SiMongodb, SiTailwindcss,
+  SiFirebase, SiGraphql, SiGit, SiGithub,
+  SiFramer, SiFigma, SiChatbot,
+} from "react-icons/si";
+import { Layers, Puzzle, Plug } from "lucide-react";
 
 const techs = [
-  "React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express",
-  "MongoDB", "Tailwind CSS", "Firebase", "GraphQL", "Git", "GitHub",
-  "Framer Motion", "Figma", "HeroUI", "OpenAI", "DaisyUI", "REST APIs",
+  { name: "React", icon: SiReact, color: "#61DAFB" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+  { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
+  { name: "Express", icon: SiExpress, color: "#FFFFFF" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+  { name: "Firebase", icon: SiFirebase, color: "#FFCA28" },
+  { name: "GraphQL", icon: SiGraphql, color: "#E10098" },
+  { name: "Git", icon: SiGit, color: "#F05032" },
+  { name: "GitHub", icon: SiGithub, color: "#FFFFFF" },
+  { name: "Framer Motion", icon: SiFramer, color: "#BB4BFF" },
+  { name: "Figma", icon: SiFigma, color: "#F24E1E" },
+  { name: "HeroUI", icon: Layers, color: "#A855F7" },
+  { name: "OpenAI", icon: SiChatbot, color: "#10A37F" },
+  { name: "DaisyUI", icon: Puzzle, color: "#5A0EF8" },
+  { name: "REST APIs", icon: Plug, color: "#10B981" },
 ];
 
 const categories = [
@@ -75,24 +97,25 @@ export function Skills() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="relative overflow-hidden mb-24 py-6"
-          style={{ maskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)" }}
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-50px" }}
+          className="flex flex-wrap justify-center gap-3 mb-24 max-w-4xl mx-auto"
         >
-          <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          <div className="flex gap-4 animate-marquee w-max">
-            {[...techs, ...techs].map((t, i) => (
-              <div
-                key={i}
-                className="glass px-7 py-3.5 rounded-2xl whitespace-nowrap text-sm font-medium hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all duration-300 border border-white/5 cursor-default"
+          {techs.map((t) => {
+            const Icon = t.icon;
+            return (
+              <motion.div
+                key={t.name}
+                variants={item}
+                className="glass px-5 py-2.5 rounded-xl text-sm font-medium border border-white/5 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all duration-300 cursor-default flex items-center gap-2.5"
               >
-                {t}
-              </div>
-            ))}
-          </div>
+                <Icon size={18} style={{ color: t.color }} />
+                <span>{t.name}</span>
+              </motion.div>
+            );
+          })}
         </motion.div>
 
         <motion.div

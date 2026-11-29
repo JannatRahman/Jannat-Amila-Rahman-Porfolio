@@ -1,82 +1,25 @@
 "use client";
 import { useState, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ExternalLink, Github } from "lucide-react";
-import p1 from "@/assets/Picture1.png";
-import p2 from "@/assets/SkillSphere.png";
-import p4 from "@/assets/bookvibe.png";
-import p5 from "@/assets/playStore.jpg";
-import p6 from "@/assets/image-new.jpg";
-import p7 from "@/assets/bloodbridge.png";
-import p8 from "@/assets/drivemart.png";
-import p9 from "@/assets/beautyvault.jpg";
-
-const projects = [
-  {
-    img: p7,
-    title: "BloodBridge",
-    desc: "Full-stack blood donation platform connecting donors, volunteers, and recipients through a secure role-based system with Stripe payments.",
-    tags: ["JavaScript", "Next.js", "Node.js", "MongoDB", "Express.js", "React.js", "Tailwind CSS"],
-    category: "Fullstack",
-    live: "https://blood-bridge-client-five.vercel.app/",
-    github: "https://github.com/JannatRahman/blood-bridge-client",
-  },
-  {
-    img: p8,
-    title: "DriveMart",
-    desc: "Full-stack car marketplace with advanced search, filtering, sorting, pagination, and personalized analytics dashboard.",
-    tags: ["TypeScript", "Next.js", "Node.js", "MongoDB", "Express.js", "React.js", "Tailwind CSS"],
-    category: "Fullstack",
-    live: "https://typescript-car-marketplace-client.vercel.app/",
-    github: "https://github.com/JannatRahman/typescript-car-marketplace-client",
-  },
-  {
-    img: p9,
-    title: "BeautyVault",
-    desc: "Premium beauty e-commerce app with elegant UI, seamless animations, authentication, and AI-powered recommendations.",
-    tags: ["JavaScript", "Next.js", "Node.js", "MongoDB", "Express.js", "React.js", "BetterAuth"],
-    category: "Fullstack",
-    live: "https://beautyvault-client.vercel.app/",
-    github: "https://github.com/JannatRahman/beautyvault-client",
-  },
-  {
-    img: p6,
-    title: "StudyNook",
-    desc: "Modern online library room booking platform that allows students to find and reserve study rooms based on their preferences.",
-    tags: ["JavaScript", "Next.js", "Node.js", "MongoDB", "React.js", "Tailwind CSS"],
-    category: "Fullstack",
-    live: "https://study-nook-phi.vercel.app/",
-    github: "https://github.com/JannatRahman/studynook-client-server",
-  },
-  {
-    img: p1,
-    title: "KinKeeper",
-    desc: "A modern contact and interaction management application with a clean, intuitive interface.",
-    tags: ["JavaScript", "Next.js", "React.js", "Tailwind CSS"],
-    category: "Frontend",
-    live: "https://kin-keeper-rosy.vercel.app/",
-    github: "https://github.com/JannatRahman/KinKeeper",
-  },
-  {
-    img: p2,
-    title: "SkillSphere",
-    desc: "Modern online learning platform to help users explore trending courses and discover top instructors.",
-    tags: ["JavaScript", "Next.js", "React.js"],
-    category: "Frontend",
-    live: "https://skill-sphere-kappa.vercel.app/register",
-    github: "https://github.com/JannatRahman/SkillSphere",
-  },
-];
+import { ExternalLink, Github, Layers, AlertTriangle, Sparkles, Link2, Server, ArrowUpRight } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import projects from "@/data/projects";
 
 const filters = ["All", "Frontend", "Fullstack"];
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, onSelect }) {
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-150, 150], [8, -8]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-150, 150], [-8, 8]), { stiffness: 300, damping: 30 });
+  const rotateX = useSpring(useTransform(y, [-150, 150], [6, -6]), { stiffness: 300, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-150, 150], [-6, 6]), { stiffness: 300, damping: 30 });
 
   const handleMouse = (e) => {
     if (!ref.current) return;
@@ -98,7 +41,7 @@ function ProjectCard({ project, index }) {
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
       style={{ rotateX, rotateY, transformPerspective: 800 }}
-      className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-primary/20 transition-all duration-500"
+      className="group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#13132a]/60 backdrop-blur-xl hover:border-primary/30 transition-all duration-500 hover:shadow-[0_8px_40px_-8px_oklch(0.62_0.21_280/0.2)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
@@ -107,51 +50,195 @@ function ProjectCard({ project, index }) {
           width={800}
           height={600}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center gap-3 pb-6">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#13132a] via-[#13132a]/20 to-transparent" />
+
+        <div className="absolute top-3 left-3">
+          <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider bg-black/50 backdrop-blur-md text-white/80 border border-white/10">
+            {project.category}
+          </span>
+        </div>
+
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center gap-2.5 pb-5">
           <motion.a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-11 h-11 rounded-xl bg-gradient-primary grid place-items-center glow-subtle"
+            className="w-10 h-10 rounded-full bg-gradient-primary grid place-items-center glow-subtle text-primary-foreground"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
           >
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-3.5 h-3.5" />
           </motion.a>
-          {project.github && (
+          {project.githubClient && (
             <motion.a
-              href={project.github}
+              href={project.githubClient}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 rounded-xl glass grid place-items-center border border-white/10"
+              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
+              title="Client Repo"
             >
-              <Github className="w-4 h-4" />
+              <Github className="w-3.5 h-3.5" />
+            </motion.a>
+          )}
+          {project.githubServer && (
+            <motion.a
+              href={project.githubServer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              title="Server Repo"
+            >
+              <Server className="w-3.5 h-3.5" />
             </motion.a>
           )}
         </div>
       </div>
-      <div className="p-6">
-        <h3 className="font-display font-bold text-lg mb-2">{project.title}</h3>
-        <p className="text-sm text-muted-foreground mb-4 leading-relaxed line-clamp-2">{project.desc}</p>
-        <div className="flex flex-wrap gap-1.5">
+
+      <div className="p-5">
+        <h3 className="font-display font-bold text-[17px] mb-1.5 text-white/95 group-hover:text-gradient-primary transition-colors duration-300">
+          {project.title}
+        </h3>
+        <p className="text-[13px] text-white/50 mb-4 leading-relaxed line-clamp-2">{project.desc}</p>
+        <div className="flex flex-wrap gap-1.5 mb-5">
           {project.tags.map((t) => (
-            <span key={t} className="text-[11px] px-2.5 py-1 rounded-lg bg-primary/8 text-primary/90 border border-primary/15 font-medium">
+            <span key={t} className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.04] text-white/50 border border-white/[0.06] font-medium tracking-wide">
               {t}
             </span>
           ))}
         </div>
+        <motion.button
+          onClick={() => onSelect(project)}
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.98 }}
+          className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-primary/10 border border-white/[0.06] hover:border-primary/30 text-[13px] font-medium text-white/70 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          View Details
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </motion.button>
       </div>
     </motion.div>
   );
 }
 
+function ProjectModal({ project, onClose }) {
+  if (!project) return null;
+
+  return (
+    <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0e0e1a] border-white/10 p-0">
+        <div className="relative w-full overflow-hidden">
+          <Image
+            src={project.img}
+            alt={project.title}
+            width={1200}
+            height={675}
+            className="w-full h-auto object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e1a] via-transparent to-transparent" />
+        </div>
+
+        <div className="px-6 pb-6 -mt-12 relative space-y-5">
+          <DialogHeader className="text-left">
+            <DialogTitle className="text-2xl font-display font-bold text-white">
+              {project.title}
+            </DialogTitle>
+          </DialogHeader>
+
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Layers className="w-4 h-4 text-primary" />
+              <h4 className="font-display font-semibold text-sm text-white/90">Tech Stack</h4>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.map((t) => (
+                <span key={t} className="text-xs px-3 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/25 font-medium">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm text-white/70 leading-relaxed">{project.desc}</p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <AlertTriangle className="w-4 h-4 text-amber-400" />
+                <h4 className="font-display font-semibold text-sm text-white/90">Challenges</h4>
+              </div>
+              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-amber-400/30">
+                {project.challenges}
+              </p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <h4 className="font-display font-semibold text-sm text-white/90">Future Plans</h4>
+              </div>
+              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-emerald-400/30">
+                {project.improvements}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <motion.a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              className="flex-1 py-2.5 rounded-xl bg-gradient-primary text-primary-foreground text-sm font-medium flex items-center justify-center gap-2 glow-subtle"
+            >
+              <Link2 className="w-4 h-4" />
+              Live Demo
+            </motion.a>
+            {project.githubClient && (
+              <motion.a
+                href={project.githubClient}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
+              >
+                <Github className="w-4 h-4" />
+                {project.githubServer ? "Client Repo" : "GitHub Repo"}
+              </motion.a>
+            )}
+            {project.githubServer && (
+              <motion.a
+                href={project.githubServer}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
+              >
+                <Server className="w-4 h-4" />
+                Server Repo
+              </motion.a>
+            )}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function Projects() {
   const [filter, setFilter] = useState("All");
-  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const [selectedProject, setSelectedProject] = useState(null);
+  const featured = projects.slice(0, 3);
+  const filtered = filter === "All" ? featured : featured.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="py-24 md:py-32 relative">
@@ -195,11 +282,32 @@ export function Projects() {
         <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((p, i) => (
-              <ProjectCard key={p.title} project={p} index={i} />
+              <ProjectCard key={p.title} project={p} index={i} onSelect={setSelectedProject} />
             ))}
           </AnimatePresence>
         </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex justify-center mt-14"
+        >
+          <Link href="/projects">
+            <motion.span
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl glass border border-white/5 hover:border-primary/30 text-sm font-medium text-muted-foreground hover:text-primary transition-all duration-300 cursor-pointer"
+            >
+              View All Projects
+              <ArrowUpRight className="w-4 h-4" />
+            </motion.span>
+          </Link>
+        </motion.div>
       </div>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }

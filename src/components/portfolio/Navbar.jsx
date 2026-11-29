@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { Menu, X, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,13 +15,18 @@ const links = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
+  const linkHref = (href) => isHome ? href : `/${href}`;
+
   const onScroll = useCallback(() => {
+    if (!isHome) return;
     setScrolled(window.scrollY > 20);
     const sections = links.map((l) => l.href.slice(1));
     for (const id of sections) {
@@ -67,7 +73,7 @@ export function Navbar() {
       >
         <nav className="container mx-auto px-6 flex items-center justify-between">
           <motion.a
-            href="#home"
+            href={linkHref("#home")}
             className="flex items-center gap-2.5 group"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -82,7 +88,7 @@ export function Navbar() {
             {links.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={linkHref(l.href)}
                   className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg ${
                     active === l.href.slice(1)
                       ? "text-foreground"
@@ -104,7 +110,7 @@ export function Navbar() {
 
           <div className="hidden md:block">
             <Button asChild className="bg-gradient-primary hover:opacity-90 glow-subtle hover:glow transition-all duration-500 rounded-xl">
-              <a href="#contact">Hire Me</a>
+              <a href={linkHref("#contact")}>Hire Me</a>
             </Button>
           </div>
 
@@ -168,7 +174,7 @@ export function Navbar() {
                     transition={{ delay: 0.1 + i * 0.05, duration: 0.3 }}
                   >
                     <a
-                      href={l.href}
+                      href={linkHref(l.href)}
                       onClick={() => setOpen(false)}
                       className={`block px-4 py-3 rounded-xl text-foreground transition-all duration-300 ${
                         active === l.href.slice(1)
@@ -187,7 +193,7 @@ export function Navbar() {
                   transition={{ delay: 0.4, duration: 0.3 }}
                 >
                   <Button asChild className="w-full bg-gradient-primary rounded-xl glow-subtle">
-                    <a href="#contact" onClick={() => setOpen(false)}>Hire Me</a>
+                    <a href={linkHref("#contact")} onClick={() => setOpen(false)}>Hire Me</a>
                   </Button>
                 </motion.li>
               </ul>

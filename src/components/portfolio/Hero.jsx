@@ -64,7 +64,7 @@ export function Hero() {
           <motion.div variants={textItem} className="flex flex-wrap gap-4 mb-12">
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Button asChild size="lg" className="bg-gradient-primary hover:opacity-90 glow-subtle hover:glow transition-all duration-500 rounded-xl group">
-                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jannat-amila-rahman/?locale=featured">
+                <a rel="noopener noreferrer" href="/projects">
                   View Projects
                   <ArrowRight className="ml-1.5 w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                 </a>
@@ -72,7 +72,8 @@ export function Hero() {
             </motion.div>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Button asChild size="lg" variant="outline" className="border-border glass hover:bg-white/5 rounded-xl transition-all duration-300">
-                <a href="#contact">
+                <a
+                target="blank" href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view">
                   <Download className="mr-1.5 w-4 h-4" />
                   Download CV
                 </a>
