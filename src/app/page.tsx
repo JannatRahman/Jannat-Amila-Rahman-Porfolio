@@ -4,19 +4,19 @@ import { Footer } from "@/components/portfolio/Footer";
 import { Hero } from "@/components/portfolio/Hero";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Projects } from "@/components/portfolio/Projects";
-import { Services } from "@/components/portfolio/Services";
 import { Skills } from "@/components/portfolio/Skills";
+import { Journey } from "@/components/portfolio/Journey";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-primary">
       <Navbar />
       <main>
         <Hero />
         <About />
         <Skills />
-        <Services />
         <Projects />
+        <Journey />
         <Contact />
       </main>
       <Footer />

@@ -1,104 +1,133 @@
 "use client";
+
 import { motion } from "motion/react";
-import { ArrowUp, Code2, Github, Linkedin, Twitter } from "lucide-react";
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] } },
-};
+import { ArrowUp, Github, Linkedin, Mail, Download, MapPin } from "lucide-react";
 
 export function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="relative border-t border-border/50 mt-20">
-      <div className="absolute top-0 left-0 right-0 section-divider" />
+    <footer className="relative border-t border-border/80 pt-16 pb-12 overflow-hidden bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-border/60">
+          {/* Brand Info */}
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center shadow-sm">
+                <span className="font-mono text-xs font-semibold text-primary">AR</span>
+              </div>
+              <div>
+                <span className="font-display font-bold text-base tracking-tight text-foreground block">
+                  Amila Rahman
+                </span>
+                <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest block">
+                  Full-Stack Web Developer
+                </span>
+              </div>
+            </div>
 
-      <div className="container mx-auto px-6 py-14">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-3 gap-10 mb-12"
-        >
-          <motion.div variants={item}>
-            <a href="#home" className="flex items-center gap-2.5 mb-5 group">
-              <span className="w-9 h-9 rounded-xl bg-gradient-primary grid place-items-center glow-subtle group-hover:glow transition-shadow duration-500">
-                <Code2 className="w-5 h-5" />
-              </span>
-              <span className="font-display font-bold text-lg tracking-tight">Amila.Dev</span>
-            </a>
-            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-              Web Developer crafting modern, performant, and beautiful digital experiences.
+            <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
+              Building resilient digital products, scalable web architectures, and thoughtful frontend interfaces with Next.js, TypeScript, and MongoDB.
             </p>
-          </motion.div>
 
-          <motion.div variants={item}>
-            <h4 className="font-display font-bold mb-5">Quick Links</h4>
-            <ul className="space-y-2.5 text-sm text-muted-foreground">
-              {["About", "Skills", "Services", "Projects", "Contact"].map((l) => (
-                <li key={l}>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+              <MapPin className="w-3.5 h-3.5 text-primary" />
+              <span>Dhaka, Bangladesh • Open to Worldwide Remote</span>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="md:col-span-4 space-y-3">
+            <div className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-2">
+              Navigation
+            </div>
+            <ul className="grid grid-cols-2 gap-2 text-xs">
+              {[
+                { label: "Overview", href: "#home" },
+                { label: "About Me", href: "#about" },
+                { label: "Tech Stack", href: "#skills" },
+                { label: "Projects", href: "#projects" },
+                { label: "Journey", href: "#journey" },
+                { label: "Contact", href: "#contact" },
+              ].map((item) => (
+                <li key={item.label}>
                   <a
-                    href={`#${l.toLowerCase()}`}
-                    className="hover:text-primary transition-colors duration-300 inline-flex items-center gap-1 group"
+                    href={item.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors inline-block py-1"
                   >
-                    <span className="w-0 group-hover:w-3 transition-all duration-300 h-px bg-primary overflow-hidden" />
-                    {l}
+                    {item.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={item}>
-            <h4 className="font-display font-bold mb-5">Connect</h4>
-            <div className="flex gap-3 mb-5">
-              {[
-                { icon: Github, href: "https://github.com/JannatRahman", },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/jannat-amila-rahman/" },
-                { icon: Twitter, href: "#" },
-              ].map((s, i) => (
-                <motion.a
-                  key={i}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={s.href}
-                  className="w-10 h-10 rounded-xl glass grid place-items-center hover:bg-primary/15 hover:border-primary/35 transition-all duration-300 border border-white/5"
-                  whileHover={{ scale: 1.08, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <s.icon className="w-4 h-4" />
-                </motion.a>
-              ))}
+          {/* Social Profiles & CV */}
+          <div className="md:col-span-3 space-y-3">
+            <div className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-2">
+              Connect &amp; Assets
             </div>
-            <a
-              href="mailto:jannatrahman1290@gmail.com"
-              className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              jannatrahman1290@gmail.com
-            </a>
-          </motion.div>
-        </motion.div>
+            <div className="flex flex-col gap-2 text-xs">
+              <a
+                href="https://github.com/JannatRahman"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub Profile</span>
+              </a>
 
-        <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Amila Rahman. Crafted with care.
-          </p>
-          <motion.a
-            href="#home"
-            className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors duration-300 group"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            Back to top
-            <span className="w-9 h-9 rounded-full bg-gradient-primary grid place-items-center group-hover:-translate-y-1 transition-transform duration-300 glow-subtle group-hover:glow">
-              <ArrowUp className="w-4 h-4" />
-            </span>
-          </motion.a>
+              <a
+                href="https://www.linkedin.com/in/jannat-amila-rahman/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>LinkedIn Profile</span>
+              </a>
+
+              <a
+                href="mailto:jannatrahman1290@gmail.com"
+                className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>jannatrahman1290@gmail.com</span>
+              </a>
+
+              <a
+                href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline font-mono text-[11px] flex items-center gap-1.5 pt-1"
+              >
+                <Download className="w-3 h-3" />
+                <span>Download Verified CV (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar: Copyright and Back to Top */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground font-mono">
+          <div>
+            &copy; {new Date().getFullYear()} Amila Rahman. Designed &amp; built with craft.
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline">Next.js • TypeScript • Tailwind</span>
+            <button
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass border border-border hover:border-primary/40 text-foreground transition-all cursor-pointer"
+              aria-label="Back to top"
+            >
+              <span>Back to Top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,16 +1,17 @@
 "use client";
+
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
-import { Menu, X, Code2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X, ArrowUpRight, Download, Terminal, Sparkles } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "#home", label: "Home" },
+  { href: "#home", label: "Overview" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#services", label: "Services" },
+  { href: "#skills", label: "Stack" },
   { href: "#projects", label: "Projects" },
+  { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -21,25 +22,25 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
-  const linkHref = (href) => isHome ? href : `/${href}`;
+  const linkHref = (href) => (isHome ? href : `/${href}`);
 
   const onScroll = useCallback(() => {
     if (!isHome) return;
     setScrolled(window.scrollY > 20);
-    const sections = links.map((l) => l.href.slice(1));
+    const sections = ["home", "about", "skills", "projects", "journey", "contact"];
     for (const id of sections) {
       const el = document.getElementById(id);
       if (el) {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= 120 && rect.bottom >= 120) {
+        if (rect.top <= 140 && rect.bottom >= 140) {
           setActive(id);
           break;
         }
       }
     }
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -53,152 +54,166 @@ export function Navbar() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
   return (
     <>
+      {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary z-[60] origin-left"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary z-[70] origin-left"
       />
 
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
-          scrolled ? "glass-strong py-3 shadow-lg shadow-black/10" : "bg-transparent py-5"
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+          scrolled ? "py-3 bg-background/80 backdrop-blur-xl border-b border-border shadow-sm" : "py-5 bg-transparent"
         }`}
       >
-        <nav className="container mx-auto px-6 flex items-center justify-between">
+        <nav className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
+          {/* Monogram / Brand */}
           <motion.a
             href={linkHref("#home")}
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-3 group focus:outline-none"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <span className="w-9 h-9 rounded-xl bg-gradient-primary grid place-items-center glow-subtle group-hover:glow transition-shadow duration-500">
-              <Code2 className="w-5 h-5 text-primary-foreground" />
-            </span>
-            <span className="font-display font-bold text-lg tracking-tight">Amila.dev</span>
+            <div className="w-9 h-9 rounded-xl glass border border-white/10 group-hover:border-primary/40 flex items-center justify-center transition-all duration-300 shadow-sm relative overflow-hidden">
+              <span className="font-mono text-xs font-semibold text-primary tracking-tight">AR</span>
+              <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
+            <div className="flex flex-col">
+              <span className="font-display font-bold text-sm tracking-tight text-foreground group-hover:text-primary transition-colors">
+                Amila Rahman
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
+                Full-Stack Dev
+              </span>
+            </div>
           </motion.a>
 
-          <ul className="hidden md:flex items-center gap-1">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={linkHref(l.href)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-lg ${
-                    active === l.href.slice(1)
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {l.label}
-                  {active === l.href.slice(1) && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 -z-10 rounded-lg bg-primary/12 border border-primary/25"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </a>
-              </li>
-            ))}
+          {/* Desktop Navigation Links */}
+          <ul className="hidden md:flex items-center gap-1 glass px-3 py-1.5 rounded-full border border-border shadow-sm">
+            {links.map((l) => {
+              const id = l.href.slice(1);
+              const isActive = active === id;
+              return (
+                <li key={l.href}>
+                  <a
+                    href={linkHref(l.href)}
+                    className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 block ${
+                      isActive
+                        ? "text-foreground font-semibold"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className="absolute inset-0 bg-primary/15 border border-primary/30 rounded-full z-0"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{l.label}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
-          <div className="hidden md:block">
-            <Button asChild className="bg-gradient-primary hover:opacity-90 glow-subtle hover:glow transition-all duration-500 rounded-xl">
-              <a href={linkHref("#contact")}>Hire Me</a>
-            </Button>
+          {/* Header Right Actions */}
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle />
+
+            <motion.a
+              href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Resume</span>
+            </motion.a>
           </div>
 
-          <motion.button
-            className="md:hidden p-2 text-foreground rounded-lg hover:bg-white/5 transition-colors"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-            whileTap={{ scale: 0.9 }}
-          >
-            <AnimatePresence mode="wait">
-              {open ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X className="w-6 h-6" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu className="w-6 h-6" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
+          {/* Mobile Menu & Theme Toggle */}
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setOpen(!open)}
+              className="w-9 h-9 rounded-xl glass border border-border grid place-items-center text-foreground focus:outline-none"
+              aria-label="Toggle menu"
+            >
+              {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
         </nav>
-      </motion.header>
+      </header>
 
+      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {open && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%", opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "100%", opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="md:hidden fixed top-0 right-0 h-screen w-72 glass-strong border-l border-border z-50 p-8 pt-24"
-            >
-              <ul className="flex flex-col gap-1">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl md:hidden pt-24 px-6 pb-8 flex flex-col justify-between"
+          >
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest px-3">
+                Navigation
+              </span>
+              <ul className="space-y-1 mt-2">
                 {links.map((l, i) => (
                   <motion.li
                     key={l.href}
-                    initial={{ x: 40, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.1 + i * 0.05, duration: 0.3 }}
+                    initial={{ opacity: 0, x: -15 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
                   >
                     <a
                       href={linkHref(l.href)}
                       onClick={() => setOpen(false)}
-                      className={`block px-4 py-3 rounded-xl text-foreground transition-all duration-300 ${
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                         active === l.href.slice(1)
-                          ? "bg-primary/15 border border-primary/25"
-                          : "hover:bg-primary/10"
+                          ? "bg-primary/10 text-primary font-semibold"
+                          : "text-foreground hover:bg-muted"
                       }`}
                     >
-                      {l.label}
+                      <span>{l.label}</span>
+                      <ArrowUpRight className="w-4 h-4 opacity-40" />
                     </a>
                   </motion.li>
                 ))}
-                <motion.li
-                  className="mt-6"
-                  initial={{ x: 40, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.4, duration: 0.3 }}
-                >
-                  <Button asChild className="w-full bg-gradient-primary rounded-xl glow-subtle">
-                    <a href={linkHref("#contact")} onClick={() => setOpen(false)}>Hire Me</a>
-                  </Button>
-                </motion.li>
               </ul>
-            </motion.div>
-          </>
+            </div>
+
+            <div className="space-y-4 pt-6 border-t border-border">
+              <a
+                href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-primary text-primary-foreground shadow-md"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Verified CV</span>
+              </a>
+
+              <div className="flex items-center justify-between text-xs text-muted-foreground px-2">
+                <span>Dhaka, Bangladesh</span>
+                <span className="flex items-center gap-1.5 text-emerald-400 font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Available for work
+                </span>
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

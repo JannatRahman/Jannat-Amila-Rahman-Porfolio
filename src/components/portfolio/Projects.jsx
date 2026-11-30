@@ -1,313 +1,708 @@
 "use client";
-import { useState, useRef } from "react";
+
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ExternalLink, Github, Layers, AlertTriangle, Sparkles, Link2, Server, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  ExternalLink,
+  Github,
+  Layers,
+  Sparkles,
+  Server,
+  ArrowUpRight,
+  ShieldCheck,
+  CheckCircle2,
+  AlertTriangle,
+  Lightbulb,
+  X,
+  CreditCard,
+  Code2,
+} from "lucide-react";
 import projects from "@/data/projects";
 
-const filters = ["All", "Frontend", "Fullstack"];
+const filterCategories = [
+  { id: "featured", label: "Featured Systems" },
+  { id: "Fullstack", label: "Full-Stack Platforms" },
+  { id: "Frontend", label: "Frontend Applications" },
+  { id: "all", label: "All Works" },
+];
 
-function ProjectCard({ project, index, onSelect }) {
-  const ref = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-150, 150], [6, -6]), { stiffness: 300, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [-150, 150], [-6, 6]), { stiffness: 300, damping: 30 });
+export function Projects() {
+  const [activeFilter, setActiveFilter] = useState("featured");
+  const [selectedProject, setSelectedProject] = useState(null);
 
-  const handleMouse = (e) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set(e.clientX - rect.left - rect.width / 2);
-    y.set(e.clientY - rect.top - rect.height / 2);
-  };
+  // Trustora Bank is project #1
+  const trustora = projects.find((p) => p.title.includes("Trustora")) || projects[0];
+  const bloodBridge = projects.find((p) => p.title.includes("BloodBridge"));
+  const driveMart = projects.find((p) => p.title.includes("DriveMart"));
 
-  const handleLeave = () => { x.set(0); y.set(0); };
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 40, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      exit={{ opacity: 0, scale: 0.92, filter: "blur(4px)" }}
-      transition={{ delay: index * 0.05, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-      ref={ref}
-      onMouseMove={handleMouse}
-      onMouseLeave={handleLeave}
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-      className="group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#13132a]/60 backdrop-blur-xl hover:border-primary/30 transition-all duration-500 hover:shadow-[0_8px_40px_-8px_oklch(0.62_0.21_280/0.2)]"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <Image
-          src={project.img}
-          alt={project.title}
-          width={800}
-          height={600}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#13132a] via-[#13132a]/20 to-transparent" />
-
-        <div className="absolute top-3 left-3">
-          <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider bg-black/50 backdrop-blur-md text-white/80 border border-white/10">
-            {project.category}
-          </span>
-        </div>
-
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center gap-2.5 pb-5">
-          <motion.a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-10 h-10 rounded-full bg-gradient-primary grid place-items-center glow-subtle text-primary-foreground"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-          </motion.a>
-          {project.githubClient && (
-            <motion.a
-              href={project.githubClient}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Client Repo"
-            >
-              <Github className="w-3.5 h-3.5" />
-            </motion.a>
-          )}
-          {project.githubServer && (
-            <motion.a
-              href={project.githubServer}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Server Repo"
-            >
-              <Server className="w-3.5 h-3.5" />
-            </motion.a>
-          )}
-        </div>
-      </div>
-
-      <div className="p-5">
-        <h3 className="font-display font-bold text-[17px] mb-1.5 text-white/95 group-hover:text-gradient-primary transition-colors duration-300">
-          {project.title}
-        </h3>
-        <p className="text-[13px] text-white/50 mb-4 leading-relaxed line-clamp-2">{project.desc}</p>
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tags.map((t) => (
-            <span key={t} className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.04] text-white/50 border border-white/[0.06] font-medium tracking-wide">
-              {t}
-            </span>
-          ))}
-        </div>
-        <motion.button
-          onClick={() => onSelect(project)}
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-primary/10 border border-white/[0.06] hover:border-primary/30 text-[13px] font-medium text-white/70 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-        >
-          View Details
-          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </motion.button>
-      </div>
-    </motion.div>
-  );
-}
-
-function ProjectModal({ project, onClose }) {
-  if (!project) return null;
+  // Filtered remaining projects
+  const filteredList = projects.filter((p) => {
+    if (activeFilter === "featured") {
+      return ["Trustora Bank", "BloodBridge", "DriveMart", "BeautyVault", "StudyNook"].includes(p.title);
+    }
+    if (activeFilter === "all") return true;
+    return p.category === activeFilter;
+  });
 
   return (
-    <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0e0e1a] border-white/10 p-0">
-        <div className="relative w-full overflow-hidden">
-          <Image
-            src={project.img}
-            alt={project.title}
-            width={1200}
-            height={675}
-            className="w-full h-auto object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e1a] via-transparent to-transparent" />
-        </div>
+    <section id="projects" className="py-28 relative">
+      <div className="absolute top-0 left-0 right-0 section-divider" />
 
-        <div className="px-6 pb-6 -mt-12 relative space-y-5">
-          <DialogHeader className="text-left">
-            <DialogTitle className="text-2xl font-display font-bold text-white">
-              {project.title}
-            </DialogTitle>
-          </DialogHeader>
-
+      <div className="container mx-auto px-6 max-w-7xl">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <Layers className="w-4 h-4 text-primary" />
-              <h4 className="font-display font-semibold text-sm text-white/90">Tech Stack</h4>
+            <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              04 / Selected Engineering Works
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((t) => (
-                <span key={t} className="text-xs px-3 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/25 font-medium">
-                  {t}
-                </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+              Production platforms &amp;{" "}
+              <span className="text-gradient-primary">technical case studies.</span>
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md font-normal leading-relaxed">
+            Architected with modern web technologies, strict type safety, dependable backend databases, and polished interfaces.
+          </p>
+        </div>
+
+        {/* ======================================================== */}
+        {/* PROMINENT SHOWCASE 1: TRUSTORA BANK (FLAGSHIP FINTECH) */}
+        {/* ======================================================== */}
+        <div className="mb-20">
+          <div className="p-6 sm:p-8 lg:p-12 rounded-3xl glass-card border border-primary/25 relative overflow-hidden shadow-elevation group">
+            {/* Subtle Top-Right Ambient Glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
+
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+              {/* Left Column: Details & Technical Highlights */}
+              <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+                <div>
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 font-semibold flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      Flagship Project
+                    </span>
+                    <span className="font-mono text-[11px] uppercase text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-full border border-border">
+                      FinTech Platform
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-4">
+                    {trustora.title}
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6 font-normal">
+                    {trustora.desc}
+                  </p>
+
+                  {/* Core Architecture Capabilities */}
+                  <div className="grid sm:grid-cols-2 gap-3 mb-6">
+                    <div className="p-3 rounded-xl glass border border-border/70 flex items-start gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <span className="font-semibold text-foreground block">
+                          Role-Based Access
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Admin, Manager, Customer portals
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl glass border border-border/70 flex items-start gap-2.5">
+                      <CreditCard className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <span className="font-semibold text-foreground block">
+                          Transaction Safety
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          PIN verification &amp; transfer consistency
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl glass border border-border/70 flex items-start gap-2.5">
+                      <Layers className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <span className="font-semibold text-foreground block">
+                          Centralized State
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Redux Toolkit &amp; Recharts analytics
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl glass border border-border/70 flex items-start gap-2.5">
+                      <Code2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
+                      <div className="text-xs">
+                        <span className="font-semibold text-foreground block">
+                          Full-Stack TypeScript
+                        </span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Next.js App Router &amp; MongoDB
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tech Tags */}
+                  <div className="flex flex-wrap gap-1.5 mb-8">
+                    {trustora.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[11px] px-2.5 py-1 rounded-md bg-muted/60 text-foreground/80 border border-border"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/80">
+                  <a
+                    href={trustora.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-md group"
+                  >
+                    <span>Launch Live Platform</span>
+                    <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+
+                  {trustora.github && (
+                    <a
+                      href={trustora.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+
+                  <button
+                    onClick={() => setSelectedProject(trustora)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono text-muted-foreground hover:text-foreground glass border border-border transition-all ml-auto"
+                  >
+                    <span>Architecture Deep-Dive</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: High-Res Project Preview */}
+              <div className="lg:col-span-6 relative">
+                <div className="relative rounded-2xl overflow-hidden glass border border-white/10 shadow-elevation group/preview">
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={trustora.img}
+                      alt="Trustora Bank Dashboard Interface"
+                      priority
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover/preview:scale-105"
+                    />
+                  </div>
+
+                  {/* Glass Float Badges on Image */}
+                  <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl glass-card border border-white/15 text-[11px] font-mono text-foreground font-semibold flex items-center gap-1.5 shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    Live Production App
+                  </div>
+
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl glass-card border border-white/15 backdrop-blur-xl flex items-center justify-between text-xs">
+                    <span className="text-foreground font-medium">
+                      Next.js 15+ • MongoDB • Redux • Better Auth
+                    </span>
+                    <button
+                      onClick={() => setSelectedProject(trustora)}
+                      className="text-primary hover:underline font-mono text-[11px] flex items-center gap-1"
+                    >
+                      View Specs <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ======================================================== */}
+        {/* ASYMMETRIC DUAL SPOTLIGHT: BLOODBRIDGE & DRIVEMART */}
+        {/* ======================================================== */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-20">
+          {/* BloodBridge */}
+          {bloodBridge && (
+            <div className="p-6 sm:p-8 rounded-3xl glass-card border border-border flex flex-col justify-between hover:border-primary/30 transition-all duration-300 group shadow-card">
+              <div>
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden glass border border-white/10 mb-6">
+                  <Image
+                    src={bloodBridge.img}
+                    alt={bloodBridge.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/10">
+                      Community Health Platform
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <h4 className="text-xl sm:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {bloodBridge.title}
+                  </h4>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    Next.js • Express • MongoDB
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                  {bloodBridge.desc}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {bloodBridge.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-[10px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground border border-border"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-border/70">
+                <div className="flex items-center gap-2">
+                  <a
+                    href={bloodBridge.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+
+                  {bloodBridge.githubClient && (
+                    <a
+                      href={bloodBridge.githubClient}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-xl glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-all"
+                      title="Client Repo"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  {bloodBridge.githubServer && (
+                    <a
+                      href={bloodBridge.githubServer}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-xl glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-all"
+                      title="Server Repo"
+                    >
+                      <Server className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setSelectedProject(bloodBridge)}
+                  className="font-mono text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
+                >
+                  Challenges &amp; Details <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* DriveMart */}
+          {driveMart && (
+            <div className="p-6 sm:p-8 rounded-3xl glass-card border border-border flex flex-col justify-between hover:border-primary/30 transition-all duration-300 group shadow-card">
+              <div>
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden glass border border-white/10 mb-6">
+                  <Image
+                    src={driveMart.img}
+                    alt={driveMart.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/10">
+                      Full-Stack TypeScript
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <h4 className="text-xl sm:text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {driveMart.title}
+                  </h4>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    TypeScript • Next.js • MongoDB
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                  {driveMart.desc}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {driveMart.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-[10px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground border border-border"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-4 border-t border-border/70">
+                <div className="flex items-center gap-2">
+                  <a
+                    href={driveMart.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+
+                  {driveMart.githubClient && (
+                    <a
+                      href={driveMart.githubClient}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-xl glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-all"
+                      title="Client Repo"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  {driveMart.githubServer && (
+                    <a
+                      href={driveMart.githubServer}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-xl glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-all"
+                      title="Server Repo"
+                    >
+                      <Server className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setSelectedProject(driveMart)}
+                  className="font-mono text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1"
+                >
+                  Challenges &amp; Details <ArrowUpRight className="w-3 h-3" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ======================================================== */}
+        {/* CURATED PROJECT ARCHIVE & FILTER TABS */}
+        {/* ======================================================== */}
+        <div className="mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border/80">
+            <div>
+              <h4 className="text-xl font-bold text-foreground tracking-tight">
+                More Engineering Works
+              </h4>
+              <p className="text-xs text-muted-foreground">
+                Filter by architecture type or explore all builds
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {filterCategories.map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
+                    activeFilter === f.id
+                      ? "bg-foreground text-background font-semibold"
+                      : "text-muted-foreground hover:text-foreground glass border border-border"
+                  }`}
+                >
+                  {f.label}
+                </button>
               ))}
             </div>
           </div>
-
-          <div>
-            <p className="text-sm text-white/70 leading-relaxed">{project.desc}</p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
-                <h4 className="font-display font-semibold text-sm text-white/90">Challenges</h4>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-amber-400/30">
-                {project.challenges}
-              </p>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <h4 className="font-display font-semibold text-sm text-white/90">Future Plans</h4>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-emerald-400/30">
-                {project.improvements}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 pt-1">
-            <motion.a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex-1 py-2.5 rounded-xl bg-gradient-primary text-primary-foreground text-sm font-medium flex items-center justify-center gap-2 glow-subtle"
-            >
-              <Link2 className="w-4 h-4" />
-              Live Demo
-            </motion.a>
-            {project.githubClient && (
-              <motion.a
-                href={project.githubClient}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
-              >
-                <Github className="w-4 h-4" />
-                {project.githubServer ? "Client Repo" : "GitHub Repo"}
-              </motion.a>
-            )}
-            {project.githubServer && (
-              <motion.a
-                href={project.githubServer}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
-              >
-                <Server className="w-4 h-4" />
-                Server Repo
-              </motion.a>
-            )}
-          </div>
         </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
 
-export function Projects() {
-  const [filter, setFilter] = useState("All");
-  const [selectedProject, setSelectedProject] = useState(null);
-  const featured = projects.slice(0, 3);
-  const filtered = filter === "All" ? featured : featured.filter((p) => p.category === filter);
-
-  return (
-    <section id="projects" className="py-24 md:py-32 relative">
-      <div className="absolute top-0 left-0 right-0 section-divider" />
-
-      <div className="container mx-auto px-6">
+        {/* Grid of Secondary Projects */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
-          className="text-center mb-14"
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          <span className="text-primary font-semibold tracking-[0.2em] text-sm uppercase">Recent Work</span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-3">
-            Featured <span className="text-gradient-primary">Projects</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
-            A selection of projects that showcase my skills and experience.
-          </p>
-        </motion.div>
-
-        <div className="flex justify-center gap-2 mb-14 flex-wrap">
-          {filters.map((f) => (
-            <motion.button
-              key={f}
-              onClick={() => setFilter(f)}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className={`px-6 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
-                filter === f
-                  ? "bg-gradient-primary text-primary-foreground glow-subtle"
-                  : "glass hover:border-primary/30 hover:text-foreground text-muted-foreground border border-white/5"
-              }`}
-            >
-              {f}
-            </motion.button>
-          ))}
-        </div>
-
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {filtered.map((p, i) => (
-              <ProjectCard key={p.title} project={p} index={i} onSelect={setSelectedProject} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+            {filteredList
+              .filter(
+                (p) =>
+                  p.title !== trustora.title &&
+                  p.title !== bloodBridge?.title &&
+                  p.title !== driveMart?.title
+              )
+              .map((project) => (
+                <motion.div
+                  key={project.title}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.3 }}
+                  className="p-5 rounded-2xl glass-card border border-border hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-card"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden glass border border-white/10 mb-4">
+                      <Image
+                        src={project.img}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute top-2.5 left-2.5">
+                        <span className="font-mono text-[9px] uppercase px-2 py-0.5 rounded-full bg-black/60 text-white border border-white/10">
+                          {project.category}
+                        </span>
+                      </div>
+                    </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex justify-center mt-14"
-        >
-          <Link href="/projects">
-            <motion.span
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl glass border border-white/5 hover:border-primary/30 text-sm font-medium text-muted-foreground hover:text-primary transition-all duration-300 cursor-pointer"
-            >
-              View All Projects
-              <ArrowUpRight className="w-4 h-4" />
-            </motion.span>
-          </Link>
+                    <h5 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors tracking-tight">
+                      {project.title}
+                    </h5>
+
+                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4">
+                      {project.desc}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1 mb-5">
+                      {project.tags.slice(0, 4).map((t) => (
+                        <span
+                          key={t}
+                          className="font-mono text-[9px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground border border-border"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                      {project.tags.length > 4 && (
+                        <span className="font-mono text-[9px] px-1.5 py-0.5 rounded text-muted-foreground">
+                          +{project.tags.length - 4}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-border/70 text-xs">
+                    <div className="flex items-center gap-2">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-foreground hover:text-primary inline-flex items-center gap-1 font-medium transition-colors"
+                        >
+                          <span>Live</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+
+                      {project.githubClient && (
+                        <a
+                          href={project.githubClient}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
+                        >
+                          <Github className="w-3 h-3" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                    </div>
+
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="font-mono text-[10px] text-primary hover:underline flex items-center gap-0.5"
+                    >
+                      Case Study <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+          </AnimatePresence>
         </motion.div>
       </div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      {/* ======================================================== */}
+      {/* DETAILED CASE STUDY & ARCHITECTURAL MODAL */}
+      {/* ======================================================== */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-background/80 backdrop-blur-md"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl glass-card border border-white/10 shadow-elevation p-6 sm:p-8 z-10 bg-card"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-5 right-5 w-8 h-8 rounded-full glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-colors"
+                aria-label="Close dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {/* Modal Header */}
+              <div className="mb-6">
+                <div className="flex items-center gap-2 mb-2 font-mono text-[11px] text-primary">
+                  <span className="uppercase tracking-wider">{selectedProject.category} Architecture</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  {selectedProject.title}
+                </h3>
+              </div>
+
+              {/* Modal Image */}
+              <div className="relative aspect-[16/9] rounded-2xl overflow-hidden glass border border-white/10 mb-6">
+                <Image
+                  src={selectedProject.img}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Description */}
+              <div className="mb-6">
+                <h4 className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-2">
+                  System Overview
+                </h4>
+                <p className="text-sm text-foreground/90 leading-relaxed font-normal">
+                  {selectedProject.desc}
+                </p>
+              </div>
+
+              {/* Verified Challenges Solved */}
+              {selectedProject.challenges && (
+                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-4">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase text-amber-400 font-semibold mb-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    Engineering Challenges &amp; Technical Solutions
+                  </div>
+                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                    {selectedProject.challenges}
+                  </p>
+                </div>
+              )}
+
+              {/* Planned Scalability & Improvements */}
+              {selectedProject.improvements && (
+                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 mb-6">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase text-primary font-semibold mb-2">
+                    <Lightbulb className="w-4 h-4" />
+                    Architectural Roadmap &amp; Improvements
+                  </div>
+                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                    {selectedProject.improvements}
+                  </p>
+                </div>
+              )}
+
+              {/* Tech Stack Pills */}
+              <div className="mb-8">
+                <h4 className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-3">
+                  Technology Stack
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-xs px-3 py-1 rounded-lg bg-muted border border-border text-foreground"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons in Modal */}
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-md"
+                  >
+                    <span>Open Live Application</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>View Repository</span>
+                  </a>
+                )}
+
+                {selectedProject.githubClient && (
+                  <a
+                    href={selectedProject.githubClient}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>Client Code</span>
+                  </a>
+                )}
+
+                {selectedProject.githubServer && (
+                  <a
+                    href={selectedProject.githubServer}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Server className="w-4 h-4" />
+                    <span>Server Code</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

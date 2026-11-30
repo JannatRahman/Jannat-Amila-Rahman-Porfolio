@@ -1,300 +1,348 @@
 "use client";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowLeft, ExternalLink, Github, Layers, AlertTriangle, Sparkles, Link2, Server, ArrowUpRight } from "lucide-react";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  ArrowLeft,
+  ExternalLink,
+  Github,
+  Server,
+  ArrowUpRight,
+  Sparkles,
+  AlertTriangle,
+  Lightbulb,
+  X,
+} from "lucide-react";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Footer } from "@/components/portfolio/Footer";
 import projects from "@/data/projects";
 
-const filters = ["All", "Frontend", "Fullstack"];
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 40, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.23, 1, 0.32, 1] } },
-};
-
-function ProjectCard({ project, index, onSelect }) {
-  return (
-    <motion.div
-      variants={item}
-      className="group relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#13132a]/60 backdrop-blur-xl hover:border-primary/30 transition-all duration-500 hover:shadow-[0_8px_40px_-8px_oklch(0.62_0.21_280/0.2)]"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden">
-        <Image
-          src={project.img}
-          alt={project.title}
-          width={800}
-          height={600}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#13132a] via-[#13132a]/20 to-transparent" />
-
-        <div className="absolute top-3 left-3">
-          <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider bg-black/50 backdrop-blur-md text-white/80 border border-white/10">
-            {project.category}
-          </span>
-        </div>
-
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center gap-2.5 pb-5">
-          <motion.a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-10 h-10 rounded-full bg-gradient-primary grid place-items-center glow-subtle text-primary-foreground"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-          </motion.a>
-          {project.githubClient && (
-            <motion.a
-              href={project.githubClient}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Client Repo"
-            >
-              <Github className="w-3.5 h-3.5" />
-            </motion.a>
-          )}
-          {project.githubServer && (
-            <motion.a
-              href={project.githubServer}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md grid place-items-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Server Repo"
-            >
-              <Server className="w-3.5 h-3.5" />
-            </motion.a>
-          )}
-        </div>
-      </div>
-
-      <div className="p-5">
-        <h3 className="font-display font-bold text-[17px] mb-1.5 text-white/95 group-hover:text-gradient-primary transition-colors duration-300">
-          {project.title}
-        </h3>
-        <p className="text-[13px] text-white/50 mb-4 leading-relaxed line-clamp-2">{project.desc}</p>
-        <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tags.map((t) => (
-            <span key={t} className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.04] text-white/50 border border-white/[0.06] font-medium tracking-wide">
-              {t}
-            </span>
-          ))}
-        </div>
-        <motion.button
-          onClick={() => onSelect(project)}
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full py-2.5 rounded-xl bg-white/[0.04] hover:bg-primary/10 border border-white/[0.06] hover:border-primary/30 text-[13px] font-medium text-white/70 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-        >
-          View Details
-          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </motion.button>
-      </div>
-    </motion.div>
-  );
-}
-
-function ProjectModal({ project, onClose }) {
-  if (!project) return null;
-
-  return (
-    <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0e0e1a] border-white/10 p-0">
-        <div className="relative w-full overflow-hidden">
-          <Image
-            src={project.img}
-            alt={project.title}
-            width={1200}
-            height={675}
-            className="w-full h-auto object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e1a] via-transparent to-transparent" />
-        </div>
-
-        <div className="px-6 pb-6 -mt-12 relative space-y-5">
-          <DialogHeader className="text-left">
-            <DialogTitle className="text-2xl font-display font-bold text-white">
-              {project.title}
-            </DialogTitle>
-          </DialogHeader>
-
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <Layers className="w-4 h-4 text-primary" />
-              <h4 className="font-display font-semibold text-sm text-white/90">Tech Stack</h4>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((t) => (
-                <span key={t} className="text-xs px-3 py-1.5 rounded-lg bg-primary/15 text-primary border border-primary/25 font-medium">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-sm text-white/70 leading-relaxed">{project.desc}</p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400" />
-                <h4 className="font-display font-semibold text-sm text-white/90">Challenges</h4>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-amber-400/30">
-                {project.challenges}
-              </p>
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                <h4 className="font-display font-semibold text-sm text-white/90">Future Plans</h4>
-              </div>
-              <p className="text-xs text-white/60 leading-relaxed pl-6 border-l-2 border-emerald-400/30">
-                {project.improvements}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 pt-1">
-            <motion.a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="flex-1 py-2.5 rounded-xl bg-gradient-primary text-primary-foreground text-sm font-medium flex items-center justify-center gap-2 glow-subtle"
-            >
-              <Link2 className="w-4 h-4" />
-              Live Demo
-            </motion.a>
-            {project.githubClient && (
-              <motion.a
-                href={project.githubClient}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
-              >
-                <Github className="w-4 h-4" />
-                {project.githubServer ? "Client Repo" : "GitHub Repo"}
-              </motion.a>
-            )}
-            {project.githubServer && (
-              <motion.a
-                href={project.githubServer}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex-1 py-2.5 rounded-xl glass border border-white/10 hover:border-white/20 text-sm font-medium text-white/80 flex items-center justify-center gap-2"
-              >
-                <Server className="w-4 h-4" />
-                Server Repo
-              </motion.a>
-            )}
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
+const filterCategories = [
+  { id: "All", label: "All Works" },
+  { id: "Fullstack", label: "Full-Stack Platforms" },
+  { id: "Frontend", label: "Frontend Systems" },
+];
 
 export default function ProjectsPage() {
-  const [filter, setFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
-  const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+
+  const filtered =
+    activeFilter === "All"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navbar />
-      <main className="pt-28 pb-24 md:pt-32 md:pb-32">
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
-            className="text-center mb-14"
-          >
-            <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Link>
-           
-            <h2 className="text-4xl md:text-5xl font-bold mt-3">
-              My <span className="text-gradient-primary">Work</span>
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
-              A complete collection of projects I have built.
-            </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex justify-center gap-2 mb-14 flex-wrap"
+      <main className="pt-32 pb-24 container mx-auto px-6 max-w-7xl">
+        {/* Top Back Link */}
+        <div className="mb-8">
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
           >
-            {filters.map((f) => (
-              <motion.button
-                key={f}
-                onClick={() => setFilter(f)}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.97 }}
-                className={`px-6 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 cursor-pointer ${
-                  filter === f
-                    ? "bg-gradient-primary text-primary-foreground glow-subtle"
-                    : "glass hover:border-primary/30 hover:text-foreground text-muted-foreground border border-white/5"
+            <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+            <span>Back to Overview</span>
+          </Link>
+        </div>
+
+        {/* Page Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-8 border-b border-border/80">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              Complete Project Archive
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+              All Engineering <span className="text-gradient-primary">Projects</span>
+            </h1>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {filterCategories.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setActiveFilter(c.id)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 ${
+                  activeFilter === c.id
+                    ? "bg-foreground text-background font-semibold"
+                    : "text-muted-foreground hover:text-foreground glass border border-border"
                 }`}
               >
-                {f}
-              </motion.button>
+                {c.label}
+              </button>
             ))}
-          </motion.div>
+          </div>
+        </div>
 
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            <AnimatePresence mode="popLayout">
-              {filtered.map((p, i) => (
-                <ProjectCard key={p.title} project={p} index={i} onSelect={setSelectedProject} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
+              <motion.div
+                key={project.title}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                className="p-5 rounded-2xl glass-card border border-border hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-card"
+              >
+                <div>
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden glass border border-white/10 mb-4">
+                    <Image
+                      src={project.img}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-2.5 left-2.5">
+                      <span className="font-mono text-[9px] uppercase px-2 py-0.5 rounded-full bg-black/60 text-white border border-white/10">
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors tracking-tight">
+                    {project.title}
+                  </h3>
+
+                  <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4">
+                    {project.desc}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1 mb-5">
+                    {project.tags.slice(0, 4).map((t) => (
+                      <span
+                        key={t}
+                        className="font-mono text-[9px] px-2 py-0.5 rounded bg-muted/60 text-muted-foreground border border-border"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                    {project.tags.length > 4 && (
+                      <span className="font-mono text-[9px] px-1.5 py-0.5 rounded text-muted-foreground">
+                        +{project.tags.length - 4}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-border/70 text-xs">
+                  <div className="flex items-center gap-2">
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-foreground hover:text-primary inline-flex items-center gap-1 font-medium transition-colors"
+                      >
+                        <span>Live</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
+                      >
+                        <Github className="w-3 h-3" />
+                        <span>Code</span>
+                      </a>
+                    )}
+
+                    {project.githubClient && (
+                      <a
+                        href={project.githubClient}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
+                      >
+                        <Github className="w-3 h-3" />
+                        <span>Client</span>
+                      </a>
+                    )}
+
+                    {project.githubServer && (
+                      <a
+                        href={project.githubServer}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 transition-colors"
+                      >
+                        <Server className="w-3 h-3" />
+                        <span>Server</span>
+                      </a>
+                    )}
+                  </div>
+
+                  <button
+                    onClick={() => setSelectedProject(project)}
+                    className="font-mono text-[10px] text-primary hover:underline flex items-center gap-0.5"
+                  >
+                    Case Study <ArrowUpRight className="w-3 h-3" />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
       </main>
-      <Footer />
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      {/* Case Study Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-background/80 backdrop-blur-md"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl glass-card border border-white/10 shadow-elevation p-6 sm:p-8 z-10 bg-card"
+            >
+              <button
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-5 right-5 w-8 h-8 rounded-full glass border border-border grid place-items-center text-muted-foreground hover:text-foreground transition-colors"
+                aria-label="Close dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="mb-6">
+                <div className="flex items-center gap-2 mb-2 font-mono text-[11px] text-primary">
+                  <span className="uppercase tracking-wider">{selectedProject.category} Architecture</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                  {selectedProject.title}
+                </h3>
+              </div>
+
+              <div className="relative aspect-[16/9] rounded-2xl overflow-hidden glass border border-white/10 mb-6">
+                <Image
+                  src={selectedProject.img}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="mb-6">
+                <h4 className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-2">
+                  System Overview
+                </h4>
+                <p className="text-sm text-foreground/90 leading-relaxed font-normal">
+                  {selectedProject.desc}
+                </p>
+              </div>
+
+              {selectedProject.challenges && (
+                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 mb-4">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase text-amber-400 font-semibold mb-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    Engineering Challenges &amp; Technical Solutions
+                  </div>
+                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                    {selectedProject.challenges}
+                  </p>
+                </div>
+              )}
+
+              {selectedProject.improvements && (
+                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 mb-6">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase text-primary font-semibold mb-2">
+                    <Lightbulb className="w-4 h-4" />
+                    Architectural Roadmap &amp; Improvements
+                  </div>
+                  <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                    {selectedProject.improvements}
+                  </p>
+                </div>
+              )}
+
+              <div className="mb-8">
+                <h4 className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-3">
+                  Technology Stack
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-xs px-3 py-1 rounded-lg bg-muted border border-border text-foreground"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+                {selectedProject.live && (
+                  <a
+                    href={selectedProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-md"
+                  >
+                    <span>Open Live Application</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>View Repository</span>
+                  </a>
+                )}
+
+                {selectedProject.githubClient && (
+                  <a
+                    href={selectedProject.githubClient}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>Client Code</span>
+                  </a>
+                )}
+
+                {selectedProject.githubServer && (
+                  <a
+                    href={selectedProject.githubServer}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium glass border border-border hover:border-primary/40 text-foreground transition-all"
+                  >
+                    <Server className="w-4 h-4" />
+                    <span>Server Code</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <Footer />
     </div>
   );
 }

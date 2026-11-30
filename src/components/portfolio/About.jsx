@@ -1,159 +1,155 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+
+import { motion } from "motion/react";
 import Image from "next/image";
-import { Award, Briefcase, Coffee, Users } from "lucide-react";
+import {
+  Code2,
+  Database,
+  Layers,
+  Sparkles,
+  Cpu,
+  GitBranch,
+  Terminal,
+  MapPin,
+  CheckCircle2,
+} from "lucide-react";
 import aboutImg from "../../assets/main-about.jpeg";
 
-const stats = [
-  { icon: Briefcase, value: 1, suffix: "+", label: "Years Experience" },
-  { icon: Award, value: 20, suffix: "+", label: "Projects Completed" },
-  { icon: Users, value: 40, suffix: "+", label: "Happy Clients" },
-  { icon: Coffee, value: 999, suffix: "+", label: "Cups of Coffee" },
+const pillars = [
+  {
+    icon: Layers,
+    title: "Full-Stack System Architecture",
+    description:
+      "I design end-to-end web applications where frontend interfaces and backend APIs work in unison. From structured MongoDB schemas to Next.js App Router server components, I prioritize maintainable architectures.",
+  },
+  {
+    icon: Code2,
+    title: "Type Safety & Clean Patterns",
+    description:
+      "Writing type-safe code with TypeScript ensures predictable data flow across client and server boundaries, reducing regressions and making complex systems like banking operations dependable.",
+  },
+  {
+    icon: Database,
+    title: "Data Integrity & Security Workflows",
+    description:
+      "Experience implementing role-based access control (RBAC), Better Auth session management, and transactional safeguards to ensure sensitive operations remain secure and consistent.",
+  },
+  {
+    icon: Cpu,
+    title: "Performance & Responsive Craft",
+    description:
+      "Every interface is built mobile-first with semantic HTML, fluid typography, and deliberate micro-interactions that feel responsive without unnecessary bundle bloat or distractions.",
+  },
 ];
 
-function AnimatedCounter({ value, suffix, inView }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const end = value;
-    const duration = 2000;
-    const increment = end / (duration / 16);
-    let raf;
-
-    const step = () => {
-      start += increment;
-      if (start >= end) {
-        setCount(end);
-        return;
-      }
-      setCount(Math.floor(start));
-      raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
-
-  return (
-    <span>{count}{suffix}</span>
-  );
-}
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 30, filter: "blur(4px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.23, 1, 0.32, 1] } },
-};
-
 export function About() {
-  const statsRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true, margin: "-100px" });
-
   return (
-    <section id="about" className="py-24 md:py-32 relative">
+    <section id="about" className="py-28 relative">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
-          className="text-center mb-20"
-        >
-          <span className="text-primary font-semibold tracking-[0.2em] text-sm uppercase">About Me</span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-3">
-            Crafting <span className="text-gradient-primary">digital experiences</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
-            A passionate developer turning complex problems into elegant, user-friendly solutions.
+      <div className="container mx-auto px-6 max-w-7xl">
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              01 / Engineering Background
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
+              Bridging robust backend logic with{" "}
+              <span className="text-gradient-primary">refined frontend craft.</span>
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md font-normal leading-relaxed">
+            A developer passionate about building complete, scalable web applications that solve real-world problems.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-            className="relative"
-          >
-            <div className="absolute -inset-4 bg-gradient-primary rounded-3xl opacity-15 blur-3xl" />
-            <div className="relative rounded-3xl overflow-hidden glass border border-white/5 group">
-              <Image
-                src={aboutImg}
-                alt="About Amila Rahman"
-                width={600}
-                height={700}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
-            </div>
+        {/* Content Grid */}
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Art-Directed Editorial Portrait */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative rounded-3xl overflow-hidden glass border border-white/10 shadow-card">
+              <div className="relative aspect-[3/4] overflow-hidden group">
+                <Image
+                  src={aboutImg}
+                  alt="Amila Rahman - Full-Stack Developer"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="absolute -bottom-6 -right-6 glass-strong rounded-2xl p-5 border border-white/5 glow-subtle"
-            >
-              <div className="text-3xl font-bold text-gradient-primary">1+</div>
-              <div className="text-xs text-muted-foreground mt-1">Years Building</div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          >
-            <h3 className="text-2xl md:text-3xl font-bold mb-6 leading-tight">
-              A passionate developer who loves clean code &amp; beautiful design
-            </h3>
-            <div className="space-y-4 text-muted-foreground leading-relaxed mb-10">
-              <p>
-                I&apos;m a Web Developer with experience in building scalable web
-                applications. I specialize in React, Next.js, JavaScript ES6, and Node.js — turning
-                complex problems into simple, elegant solutions.
-              </p>
-              <p>
-                I&apos;m driven by curiosity, design detail, and a relentless pursuit of better user
-                experiences. When I&apos;m not coding, you&apos;ll find me exploring design systems, contributing
-                to open-source, or sketching new product ideas.
-              </p>
-            </div>
-
-            <motion.div
-              ref={statsRef}
-              variants={container}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-50px" }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {stats.map((s) => (
-                <motion.div
-                  key={s.label}
-                  variants={item}
-                  className="glass rounded-2xl p-5 hover-lift border border-white/5 cursor-default"
-                >
-                  <s.icon className="w-6 h-6 text-primary mb-3" />
-                  <div className="text-3xl font-bold text-gradient">
-                    <AnimatedCounter value={s.value} suffix={s.suffix} inView={statsInView} />
+                {/* Overlaid Metadata Card */}
+                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-card border border-white/10">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-semibold text-foreground">Amila Rahman</span>
+                    <span className="font-mono text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                      Dhaka, BD
+                    </span>
                   </div>
-                  <div className="text-sm text-muted-foreground mt-1">{s.label}</div>
-                </motion.div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Focused on full-stack web engineering, API design, and modular UI systems with React &amp; Next.js.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Facts Card */}
+            <div className="mt-6 p-5 rounded-2xl glass border border-border space-y-3">
+              <div className="font-mono text-[11px] uppercase text-muted-foreground tracking-wider mb-2">
+                Engineering Snapshot
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span className="text-muted-foreground block text-[11px]">Primary Focus</span>
+                  <span className="font-medium text-foreground">Full-Stack Web Apps</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-[11px]">Stack Basis</span>
+                  <span className="font-medium text-foreground">TypeScript &amp; MERN</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-[11px]">Key Systems</span>
+                  <span className="font-medium text-foreground">FinTech, Portals &amp; RBAC</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-[11px]">Availability</span>
+                  <span className="font-medium text-emerald-400">Open for Work</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Narrative & Engineering Pillars */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="prose prose-invert max-w-none">
+              <p className="text-base sm:text-lg text-foreground/90 leading-relaxed">
+                I am a Full-Stack Web Developer based in Dhaka, Bangladesh, dedicated to building complete, performant digital platforms. My journey centers around understanding how systems operate end-to-end—from how a user interacts with a responsive form to how the database transaction commits with data consistency.
+              </p>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-4">
+                Rather than treating frontend and backend as detached silos, I approach web development holistically. Whether architecting a digital banking system with role-based permissions like <strong>Trustora Bank</strong>, or coordinating life-saving donation requests on <strong>BloodBridge</strong>, I prioritize clean architecture, predictable state, and accessible design.
+              </p>
+            </div>
+
+            {/* 4 Core Pillars Grid */}
+            <div className="grid sm:grid-cols-2 gap-4 pt-4">
+              {pillars.map((p, idx) => (
+                <div
+                  key={p.title}
+                  className="p-5 rounded-2xl glass-card border border-border hover:border-primary/30 transition-all duration-300 group"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
+                    <p.icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-semibold text-foreground mb-1.5 tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {p.description}
+                  </p>
+                </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
