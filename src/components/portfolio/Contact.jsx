@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 const contactInfo = [
   { icon: Mail, label: "Email", value: "jannatrahman1290@gmail.com", href: "mailto:jannatrahman1290@gmail.com" },
   { icon: MapPin, label: "Location", value: "Dhaka, Bangladesh", href: null },
-  { icon: MessageCircle, label: "WhatsApp", value: "+880 1602-161433", href: "https://wa.me/8801602161433", external: true },
+ 
 ];
 
 const socialLinks = [
