@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowUp, Github, Linkedin, Mail, Download, MapPin } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail, FileText, MapPin, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -15,8 +15,8 @@ export function Footer() {
           {/* Brand Info */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center shadow-sm">
-                <span className="font-mono text-xs font-semibold text-primary">AR</span>
+              <div className="w-9 h-9 rounded-2xl glass border border-white/10 flex items-center justify-center shadow-sm">
+                <span className="font-mono text-xs font-bold text-primary">AR</span>
               </div>
               <div>
                 <span className="font-display font-bold text-base tracking-tight text-foreground block">
@@ -64,12 +64,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Social Profiles & CV */}
+          {/* Social Profiles & Resume */}
           <div className="md:col-span-3 space-y-3">
             <div className="text-xs font-mono uppercase text-muted-foreground tracking-wider mb-2">
               Connect &amp; Assets
             </div>
-            <div className="flex flex-col gap-2 text-xs">
+            <div className="flex flex-col gap-2.5 text-xs">
               <a
                 href="https://github.com/JannatRahman"
                 target="_blank"
@@ -98,14 +98,16 @@ export function Footer() {
                 <span>jannatrahman1290@gmail.com</span>
               </a>
 
+              {/* Changed from Download CV to View Resume */}
               <a
-                href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+                href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline font-mono text-[11px] flex items-center gap-1.5 pt-1"
+                className="text-primary hover:underline font-mono text-[11px] flex items-center gap-1.5 pt-1 font-semibold group"
               >
-                <Download className="w-3 h-3" />
-                <span>Download Verified CV (PDF)</span>
+                <FileText className="w-3.5 h-3.5" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
           </div>
@@ -121,7 +123,7 @@ export function Footer() {
             <span className="hidden sm:inline">Next.js • TypeScript • Tailwind</span>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass border border-border hover:border-primary/40 text-foreground transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg glass border border-border hover:border-primary/50 text-foreground transition-all cursor-pointer"
               aria-label="Back to top"
             >
               <span>Back to Top</span>

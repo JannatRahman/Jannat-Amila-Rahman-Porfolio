@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
-import { Menu, X, ArrowUpRight, Download, Terminal, Sparkles } from "lucide-react";
+import { Menu, X, ArrowUpRight, FileText, Sparkles } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -64,12 +64,12 @@ export function Navbar() {
       {/* Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary z-[70] origin-left"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-primary via-secondary to-highlight z-[70] origin-left shadow-glow"
       />
 
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-          scrolled ? "py-3 bg-background/80 backdrop-blur-xl border-b border-border shadow-sm" : "py-5 bg-transparent"
+          scrolled ? "py-3 bg-background/85 backdrop-blur-xl border-b border-border shadow-card" : "py-5 bg-transparent"
         }`}
       >
         <nav className="container mx-auto px-6 max-w-7xl flex items-center justify-between">
@@ -80,8 +80,8 @@ export function Navbar() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <div className="w-9 h-9 rounded-xl glass border border-white/10 group-hover:border-primary/40 flex items-center justify-center transition-all duration-300 shadow-sm relative overflow-hidden">
-              <span className="font-mono text-xs font-semibold text-primary tracking-tight">AR</span>
+            <div className="w-10 h-10 rounded-2xl glass border border-white/10 group-hover:border-primary/50 flex items-center justify-center transition-all duration-300 shadow-sm relative overflow-hidden">
+              <span className="font-mono text-xs font-bold text-primary tracking-tight">AR</span>
               <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
             <div className="flex flex-col">
@@ -89,13 +89,13 @@ export function Navbar() {
                 Amila Rahman
               </span>
               <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
-                Full-Stack Dev
+                Full-Stack Developer
               </span>
             </div>
           </motion.a>
 
           {/* Desktop Navigation Links */}
-          <ul className="hidden md:flex items-center gap-1 glass px-3 py-1.5 rounded-full border border-border shadow-sm">
+          <ul className="hidden md:flex items-center gap-1 glass px-3.5 py-1.5 rounded-full border border-border shadow-sm">
             {links.map((l) => {
               const id = l.href.slice(1);
               const isActive = active === id;
@@ -103,7 +103,7 @@ export function Navbar() {
                 <li key={l.href}>
                   <a
                     href={linkHref(l.href)}
-                    className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 block ${
+                    className={`relative px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-200 block ${
                       isActive
                         ? "text-foreground font-semibold"
                         : "text-muted-foreground hover:text-foreground"
@@ -112,7 +112,7 @@ export function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 bg-primary/15 border border-primary/30 rounded-full z-0"
+                        className="absolute inset-0 bg-primary/20 border border-primary/40 rounded-full z-0"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -127,16 +127,18 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
 
+            {/* Changed from Download Resume to View Resume */}
             <motion.a
-              href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+              href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-foreground text-background hover:opacity-90 transition-opacity shadow-sm"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-glow"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              <FileText className="w-3.5 h-3.5" />
+              <span>View Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
             </motion.a>
           </div>
 
@@ -145,7 +147,7 @@ export function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setOpen(!open)}
-              className="w-9 h-9 rounded-xl glass border border-border grid place-items-center text-foreground focus:outline-none"
+              className="w-10 h-10 rounded-xl glass border border-border grid place-items-center text-foreground focus:outline-none cursor-pointer"
               aria-label="Toggle menu"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -181,7 +183,7 @@ export function Navbar() {
                       onClick={() => setOpen(false)}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                         active === l.href.slice(1)
-                          ? "bg-primary/10 text-primary font-semibold"
+                          ? "bg-primary/15 text-primary font-semibold"
                           : "text-foreground hover:bg-muted"
                       }`}
                     >
@@ -194,21 +196,23 @@ export function Navbar() {
             </div>
 
             <div className="space-y-4 pt-6 border-t border-border">
+              {/* Changed from Download CV to View Resume */}
               <a
-                href="https://drive.google.com/file/d/19laPeOXs-VI3IY1a3nak2O9QS0LpMP66/view"
+                href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-primary text-primary-foreground shadow-md"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-sm font-semibold bg-primary text-primary-foreground shadow-glow"
               >
-                <Download className="w-4 h-4" />
-                <span>Download Verified CV</span>
+                <FileText className="w-4 h-4" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4 opacity-80" />
               </a>
 
               <div className="flex items-center justify-between text-xs text-muted-foreground px-2">
                 <span>Dhaka, Bangladesh</span>
                 <span className="flex items-center gap-1.5 text-emerald-400 font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Available for work
                 </span>
               </div>

@@ -7,164 +7,147 @@ import {
   Database,
   Layers,
   Sparkles,
-  GitBranch,
   ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
 
 const milestones = [
   {
-    phase: "Recent Focus",
-    title: "FinTech Engineering & Production RBAC Architecture",
+    step: "01",
+    phase: "FinTech Platform",
+    title: "Production RBAC & Financial Systems",
     anchor: "Trustora Bank",
     anchorLink: "https://trustora-bank.vercel.app/",
     description:
-      "Architected a centralized digital banking management platform with Next.js, TypeScript, and MongoDB. Focused on designing role-based dashboards (Admin, Manager, Customer), funds transfer workflows, loan request processing, and financial analytics with Recharts.",
-    highlights: [
-      "Role-Based Access Control (RBAC)",
-      "Redux Toolkit Centralized State",
-      "Financial Transaction Security",
-      "MongoDB Schema Optimization",
-    ],
+      "Architected a digital banking system with role-based dashboards (Admin, Manager, Customer), transaction PIN security, and Recharts analytics.",
+    tags: ["Next.js", "TypeScript", "Redux", "MongoDB"],
   },
   {
-    phase: "Architecture Expansion",
-    title: "Type-Safe Full-Stack Systems & Query Optimization",
+    step: "02",
+    phase: "Type Safety",
+    title: "Full-Stack TypeScript & Query Indexing",
     anchor: "DriveMart",
     anchorLink: "https://typescript-car-marketplace-client.vercel.app/",
     description:
-      "Transitioned to full-stack TypeScript across both client and server repositories. Built an advanced automotive marketplace with multi-criteria compound filtering, server-side pagination, and real-time analytics aggregation.",
-    highlights: [
-      "End-to-End TypeScript Contracts",
-      "Compound Database Indexing",
-      "Dual-Repository Architecture",
-      "Type-Safe REST APIs",
-    ],
+      "Built an automotive marketplace with end-to-end TypeScript contracts, compound MongoDB indexes, and multi-criteria automotive filtering.",
+    tags: ["TypeScript", "Next.js", "Express", "MongoDB"],
   },
   {
-    phase: "Platform Coordination",
-    title: "Role-Driven Workflows & Community Platforms",
+    step: "03",
+    phase: "Platform Workflows",
+    title: "Role Coordination & Stripe Payments",
     anchor: "BloodBridge",
     anchorLink: "https://blood-bridge-client-five.vercel.app/",
     description:
-      "Engineered a critical full-stack blood donation platform connecting donors, recipients, and volunteers. Implemented multi-step request handling, volunteer verification workflows, and secure Stripe payment processing for donations.",
-    highlights: [
-      "Multi-Role Volunteer System",
-      "Stripe Payment Processing",
-      "Multi-Step Request Workflows",
-      "Express.js & MongoDB Backend",
-    ],
+      "Engineered a full-stack blood donation network connecting donors, recipients, and volunteers with donation workflows and Stripe checkout.",
+    tags: ["Role Security", "Stripe API", "MERN Stack"],
   },
   {
-    phase: "Modern Auth & Booking",
-    title: "Better Auth Integration & Dynamic Reservations",
+    step: "04",
+    phase: "Modern Auth",
+    title: "Better Auth & Dynamic Booking",
     anchor: "BeautyVault & StudyNook",
     anchorLink: "https://studynook.vercel.app/",
     description:
-      "Integrated Better Auth for modern session management. Developed time-slot reservation algorithms and conflict handling for student study spaces, alongside animated e-commerce catalog interfaces.",
-    highlights: [
-      "Better Auth Session Management",
-      "Time-Slot Conflict Prevention",
-      "E-Commerce Cart State",
-      "Tailwind UI Polishing",
-    ],
+      "Implemented modern Better Auth session management alongside time-slot conflict algorithms for student study room reservations.",
+    tags: ["Better Auth", "Booking Logic", "Tailwind"],
   },
   {
-    phase: "Foundational Engineering",
-    title: "Interactive Component Architectures & DOM Performance",
-    anchor: "SkillSphere & Web Applications",
+    step: "05",
+    phase: "UI Engineering",
+    title: "Component Architectures & Performance",
+    anchor: "SkillSphere & Portfolio",
     anchorLink: "https://skill-sphere-kappa.vercel.app/",
     description:
-      "Built core expertise in component-driven frontend architecture, responsive layouts, API caching, debounce mechanisms for search inputs, and accessible design principles.",
-    highlights: [
-      "React Component Systems",
-      "Semantic HTML & A11y",
-      "REST API Data Fetching",
-      "CSS Architecture & Responsive Design",
-    ],
+      "Crafted modular, accessible UI systems with smooth micro-interactions, responsive CSS design tokens, and optimized render cycles.",
+    tags: ["React Systems", "A11y", "Motion"],
   },
 ];
 
 export function Journey() {
   return (
-    <section id="journey" className="py-28 relative">
+    <section id="journey" className="py-24 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              03 / Progression &amp; Milestones
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              03 / Technical Trajectory
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-              Engineering journey &amp;{" "}
-              <span className="text-gradient-primary">technical growth.</span>
+              Development <span className="text-gradient-primary">Journey.</span>
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-md font-normal leading-relaxed">
-            A verified trajectory of practical engineering breakthroughs—scaling from modular frontend interfaces to complex, type-safe full-stack platforms.
+          <p className="text-sm text-muted-foreground max-w-md font-normal leading-relaxed">
+            A compact, verified timeline of engineering progression—scaling from modular UI design to complex, type-safe full-stack systems.
           </p>
         </div>
 
-        {/* Editorial Timeline */}
-        <div className="relative border-l border-border/80 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-12">
-          {milestones.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="relative group"
-            >
-              {/* Timeline Indicator Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-background border-2 border-primary group-hover:scale-125 group-hover:bg-primary transition-all duration-300 shadow-sm" />
+        {/* Compact Horizontal Milestones for Desktop (Scrollable or Connected Grid) */}
+        <div className="relative">
+          {/* Subtle Horizontal Connecting Track on Large Screens */}
+          <div className="hidden lg:block absolute top-[28px] left-8 right-8 h-0.5 bg-gradient-to-r from-primary via-secondary to-highlight opacity-30 z-0" />
 
-              {/* Milestone Card */}
-              <div className="p-6 sm:p-7 rounded-3xl glass-card border border-border group-hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-card">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                  <span className="font-mono text-[11px] text-primary uppercase tracking-widest bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
-                    {item.phase}
-                  </span>
-
-                  {item.anchor && (
-                    <a
-                      href={item.anchorLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <span>Key Platform: {item.anchor}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-
-                <h3 className="text-lg sm:text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors tracking-tight">
-                  {item.title}
-                </h3>
-
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6 font-normal">
-                  {item.description}
-                </p>
-
-                {/* Highlights Pills */}
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-border/60">
-                  {item.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-lg border border-border"
-                    >
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                      {h}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10">
+            {milestones.map((m, idx) => (
+              <motion.div
+                key={m.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="p-5 rounded-3xl glass-card border border-border hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 hover:shadow-card relative"
+              >
+                <div>
+                  {/* Step Header with Node */}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-8 h-8 rounded-full glass border border-primary/40 text-primary font-mono text-xs font-bold flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 shadow-sm">
+                      {m.step}
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-md border border-border">
+                      {m.phase}
                     </span>
-                  ))}
+                  </div>
+
+                  <h3 className="text-sm sm:text-base font-bold text-foreground mb-2 group-hover:text-primary transition-colors tracking-tight line-clamp-2">
+                    {m.title}
+                  </h3>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-3">
+                    {m.description}
+                  </p>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+
+                <div>
+                  {/* Anchor Project */}
+                  <a
+                    href={m.anchorLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-primary hover:underline mb-3 group/link"
+                  >
+                    <span>{m.anchor}</span>
+                    <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                  </a>
+
+                  {/* Compact Tags */}
+                  <div className="flex flex-wrap gap-1 pt-2 border-t border-border/60">
+                    {m.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-muted/80 text-muted-foreground border border-border"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
