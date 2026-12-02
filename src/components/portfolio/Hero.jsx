@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -50,8 +51,27 @@ const tickerItems = [
 ];
 
 export function Hero() {
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, -32]);
+
+  const scrollToProjects = (e) => {
+    const el = document.getElementById("projects");
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative min-h-[95vh] flex flex-col justify-center pt-32 pb-16 overflow-hidden"
     >
@@ -130,6 +150,7 @@ export function Hero() {
             >
               <a
                 href="#projects"
+                onClick={scrollToProjects}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 shadow-glow group cursor-pointer"
               >
                 <span>View My Work</span>
@@ -138,7 +159,7 @@ export function Hero() {
 
               {/* Functional View Resume Button (Opens PDF in New Tab) */}
               <a
-                href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1BIBrueRrh_ogsDdNRSqnLDhFIBdL361w/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm glass border border-border hover:border-primary/50 text-foreground transition-all duration-200 group cursor-pointer"
@@ -195,11 +216,12 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Layered Editorial Composition with Floating Badges */}
+          {/* Right Column: Layered Editorial Composition with Subtle Scroll Parallax */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            style={prefersReducedMotion ? undefined : { y: portraitParallaxY }}
             className="lg:col-span-5 relative flex justify-center"
           >
             <div className="relative w-full max-w-md">

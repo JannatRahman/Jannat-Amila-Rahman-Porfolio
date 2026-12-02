@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useForm, ValidationError } from "@formspree/react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   Mail,
   Github,
@@ -20,6 +20,7 @@ import {
 
 export function Contact() {
   const [state, handleSubmit] = useForm("meedlnlv");
+  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState("");
   const [clientErrors, setClientErrors] = useState({});
@@ -89,7 +90,13 @@ export function Contact() {
 
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6"
+        >
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -102,12 +109,18 @@ export function Contact() {
           <p className="text-sm sm:text-base text-muted-foreground max-w-md font-normal leading-relaxed">
             Whether you have an upcoming project, are looking for a full-stack engineer, or want to connect—my inbox is open.
           </p>
-        </div>
+        </motion.div>
 
         {/* Contact Layout Grid */}
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Left Column: Direct Info & Editorial Contact Card */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
             <div className="p-7 sm:p-8 rounded-3xl glass-card border border-border space-y-6 shadow-card">
               <div>
                 <h3 className="text-xl font-bold text-foreground mb-2 tracking-tight">
@@ -214,10 +227,16 @@ export function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Working Contact Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="p-7 sm:p-10 rounded-3xl glass-card border border-border shadow-elevation relative">
               <AnimatePresence mode="wait">
                 {state.succeeded ? (
@@ -380,7 +399,7 @@ export function Contact() {
                 )}
               </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

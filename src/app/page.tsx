@@ -9,7 +9,7 @@ import { Journey } from "@/components/portfolio/Journey";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip selection:bg-primary/20 selection:text-primary">
       <Navbar />
       <main>
         <Hero />

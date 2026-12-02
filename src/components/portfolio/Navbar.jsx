@@ -2,14 +2,14 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
-import { Menu, X, ArrowUpRight, FileText, Sparkles } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from "motion/react";
+import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "#home", label: "Overview" },
+  { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Stack" },
+  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
@@ -21,25 +21,59 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
   const linkHref = (href) => (isHome ? href : `/${href}`);
 
+  const handleAnchorClick = (e, href) => {
+    if (!isHome || !href.startsWith("#")) return;
+    const targetId = href.slice(1);
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    e.preventDefault();
+    setOpen(false);
+    document.body.style.overflow = "";
+    setActive(targetId);
+
+    requestAnimationFrame(() => {
+      targetEl.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      if (window.history?.replaceState) {
+        window.history.replaceState(null, "", href);
+      }
+    });
+  };
+
   const onScroll = useCallback(() => {
-    if (!isHome) return;
     setScrolled(window.scrollY > 20);
+    if (!isHome) return;
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+    if (nearBottom) {
+      setActive("contact");
+      return;
+    }
+
     const sections = ["home", "about", "skills", "projects", "journey", "contact"];
+    const triggerOffset = 150;
+    let current = "home";
+
     for (const id of sections) {
       const el = document.getElementById(id);
       if (el) {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= 140 && rect.bottom >= 140) {
-          setActive(id);
-          break;
+        if (rect.top <= triggerOffset) {
+          current = id;
         }
       }
     }
+    setActive(current);
   }, [isHome]);
 
   useEffect(() => {
@@ -76,9 +110,10 @@ export function Navbar() {
           {/* Monogram / Brand */}
           <motion.a
             href={linkHref("#home")}
+            onClick={(e) => handleAnchorClick(e, "#home")}
             className="flex items-center gap-3 group focus:outline-none"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
           >
             <div className="w-10 h-10 rounded-2xl glass border border-white/10 group-hover:border-primary/50 flex items-center justify-center transition-all duration-300 shadow-sm relative overflow-hidden">
               <span className="font-mono text-xs font-bold text-primary tracking-tight">AR</span>
@@ -103,6 +138,7 @@ export function Navbar() {
                 <li key={l.href}>
                   <a
                     href={linkHref(l.href)}
+                    onClick={(e) => handleAnchorClick(e, l.href)}
                     className={`relative px-4 py-1.5 text-xs font-medium rounded-full transition-all duration-200 block ${
                       isActive
                         ? "text-foreground font-semibold"
@@ -129,7 +165,7 @@ export function Navbar() {
 
             {/* Changed from Download Resume to View Resume */}
             <motion.a
-              href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
+              href="https://drive.google.com/file/d/1BIBrueRrh_ogsDdNRSqnLDhFIBdL361w/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04 }}
@@ -180,7 +216,13 @@ export function Navbar() {
                   >
                     <a
                       href={linkHref(l.href)}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => {
+                        if (isHome) {
+                          handleAnchorClick(e, l.href);
+                        } else {
+                          setOpen(false);
+                        }
+                      }}
                       className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                         active === l.href.slice(1)
                           ? "bg-primary/15 text-primary font-semibold"
@@ -198,7 +240,7 @@ export function Navbar() {
             <div className="space-y-4 pt-6 border-t border-border">
               {/* Changed from Download CV to View Resume */}
               <a
-                href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1BIBrueRrh_ogsDdNRSqnLDhFIBdL361w/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}

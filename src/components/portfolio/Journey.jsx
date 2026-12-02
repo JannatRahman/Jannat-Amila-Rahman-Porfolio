@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ShieldCheck,
   Code2,
@@ -65,17 +65,25 @@ const milestones = [
 ];
 
 export function Journey() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section id="journey" className="py-24 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
+        >
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              03 / Technical Trajectory
+              04 / Technical Trajectory
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               Development <span className="text-gradient-primary">Journey.</span>
@@ -84,12 +92,18 @@ export function Journey() {
           <p className="text-sm text-muted-foreground max-w-md font-normal leading-relaxed">
             A compact, verified timeline of engineering progression—scaling from modular UI design to complex, type-safe full-stack systems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Compact Horizontal Milestones for Desktop (Scrollable or Connected Grid) */}
         <div className="relative">
           {/* Subtle Horizontal Connecting Track on Large Screens */}
-          <div className="hidden lg:block absolute top-[28px] left-8 right-8 h-0.5 bg-gradient-to-r from-primary via-secondary to-highlight opacity-30 z-0" />
+          <motion.div
+            initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden lg:block absolute top-[28px] left-8 right-8 h-0.5 bg-gradient-to-r from-primary via-secondary to-highlight opacity-35 z-0 origin-left"
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10">
             {milestones.map((m, idx) => (

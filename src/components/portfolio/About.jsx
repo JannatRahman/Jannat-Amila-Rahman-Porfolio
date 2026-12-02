@@ -1,17 +1,13 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import {
   Code2,
   Database,
   Layers,
-  Sparkles,
   Cpu,
-  GitBranch,
-  Terminal,
-  MapPin,
-  CheckCircle2,
 } from "lucide-react";
 import aboutImg from "../../assets/main-about.jpeg";
 
@@ -43,13 +39,27 @@ const pillars = [
 ];
 
 export function About() {
+  const sectionRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
   return (
-    <section id="about" className="py-28 relative">
+    <section ref={sectionRef} id="about" className="py-24 md:py-28 relative">
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       <div className="container mx-auto px-6 max-w-7xl">
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6"
+        >
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-primary mb-3 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -63,12 +73,19 @@ export function About() {
           <p className="text-sm sm:text-base text-muted-foreground max-w-md font-normal leading-relaxed">
             A developer passionate about building complete, scalable web applications that solve real-world problems.
           </p>
-        </div>
+        </motion.div>
 
         {/* Content Grid */}
         <div className="grid lg:grid-cols-12 gap-12 items-start">
-          {/* Left: Art-Directed Editorial Portrait */}
-          <div className="lg:col-span-5 relative">
+          {/* Left: Art-Directed Editorial Portrait with Subtle Parallax */}
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            style={prefersReducedMotion ? undefined : { y: imageParallaxY }}
+            className="lg:col-span-5 relative"
+          >
             <div className="relative rounded-3xl overflow-hidden glass border border-white/10 shadow-card">
               <div className="relative aspect-[3/4] overflow-hidden group">
                 <Image
@@ -117,24 +134,38 @@ export function About() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Narrative & Engineering Pillars */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="prose prose-invert max-w-none">
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="max-w-none"
+            >
               <p className="text-base sm:text-lg text-foreground/90 leading-relaxed">
                 I am a Full-Stack Web Developer based in Dhaka, Bangladesh, dedicated to building complete, performant digital platforms. My journey centers around understanding how systems operate end-to-end—from how a user interacts with a responsive form to how the database transaction commits with data consistency.
               </p>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mt-4">
-                Rather than treating frontend and backend as detached silos, I approach web development holistically. Whether architecting a digital banking system with role-based permissions like <strong>Trustora Bank</strong>, or coordinating life-saving donation requests on <strong>BloodBridge</strong>, I prioritize clean architecture, predictable state, and accessible design.
+                Rather than treating frontend and backend as detached silos, I approach web development holistically. Whether architecting a digital banking system with role-based permissions like <strong className="text-foreground font-semibold">Trustora Bank</strong>, or coordinating life-saving donation requests on <strong className="text-foreground font-semibold">BloodBridge</strong>, I prioritize clean architecture, predictable state, and accessible design.
               </p>
-            </div>
+            </motion.div>
 
             {/* 4 Core Pillars Grid */}
             <div className="grid sm:grid-cols-2 gap-4 pt-4">
               {pillars.map((p, idx) => (
-                <div
+                <motion.div
                   key={p.title}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.08 * idx,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="p-5 rounded-2xl glass-card border border-border hover:border-primary/30 transition-all duration-300 group"
                 >
                   <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
@@ -146,7 +177,7 @@ export function About() {
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {p.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

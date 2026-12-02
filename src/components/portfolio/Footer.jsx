@@ -1,11 +1,41 @@
 "use client";
 
-import { motion } from "motion/react";
+import { usePathname } from "next/navigation";
+import { useReducedMotion } from "motion/react";
 import { ArrowUp, Github, Linkedin, Mail, FileText, MapPin, ArrowUpRight } from "lucide-react";
 
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About Me", href: "#about" },
+  { label: "Tech Stack", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Journey", href: "#journey" },
+  { label: "Contact", href: "#contact" },
+];
+
 export function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const prefersReducedMotion = useReducedMotion();
+
+  const linkHref = (href) => (isHome ? href : `/${href}`);
+
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
+
+  const handleAnchorClick = (e, href) => {
+    if (!isHome || !href.startsWith("#")) return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -44,17 +74,11 @@ export function Footer() {
               Navigation
             </div>
             <ul className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                { label: "Overview", href: "#home" },
-                { label: "About Me", href: "#about" },
-                { label: "Tech Stack", href: "#skills" },
-                { label: "Projects", href: "#projects" },
-                { label: "Journey", href: "#journey" },
-                { label: "Contact", href: "#contact" },
-              ].map((item) => (
+              {navItems.map((item) => (
                 <li key={item.label}>
                   <a
-                    href={item.href}
+                    href={linkHref(item.href)}
+                    onClick={(e) => handleAnchorClick(e, item.href)}
                     className="text-muted-foreground hover:text-foreground transition-colors inline-block py-1"
                   >
                     {item.label}
@@ -98,9 +122,8 @@ export function Footer() {
                 <span>jannatrahman1290@gmail.com</span>
               </a>
 
-              {/* Changed from Download CV to View Resume */}
               <a
-                href="https://drive.google.com/file/d/1FZWBy7vC8JSLEqxRnr6JaPAXkx5jroOz/view?usp=drive_link"
+                href="https://drive.google.com/file/d/1BIBrueRrh_ogsDdNRSqnLDhFIBdL361w/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline font-mono text-[11px] flex items-center gap-1.5 pt-1 font-semibold group"
@@ -122,6 +145,7 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline">Next.js • TypeScript • Tailwind</span>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg glass border border-border hover:border-primary/50 text-foreground transition-all cursor-pointer"
               aria-label="Back to top"
